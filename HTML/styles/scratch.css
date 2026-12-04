@@ -1,0 +1,34 @@
+/* A custom stylesheet for the from-scratch wake-surfing page. */
+:root { color-scheme: light; --ink:#20363b; --muted:#617276; --deep:#17353d; --accent:#bfdfd0; --paper:#f2f5f1; --line:#d7e1dc; --white:#fff; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.7 Georgia,"Times New Roman",serif; }
+a { color:#17624d; text-underline-offset:3px; }
+a:focus-visible { outline:3px solid #e39e42; outline-offset:3px; }
+.site-header { display:flex; justify-content:space-between; align-items:center; gap:20px; width:min(1100px,calc(100% - 40px)); min-height:72px; margin:auto; font-family:Arial,Helvetica,sans-serif; }
+.brand { color:var(--deep); font-size:.85rem; font-weight:800; letter-spacing:.08em; text-decoration:none; text-transform:uppercase; }
+nav { display:flex; gap:24px; } nav a { color:#40585c; font-size:.9rem; font-weight:700; text-decoration:none; } nav a:hover { color:#17624d; text-decoration:underline; }
+.hero { display:grid; grid-template-columns:1fr .9fr; align-items:center; gap:55px; padding:58px max(24px,calc((100vw - 1100px)/2)); color:white; background:var(--deep); }
+.hero-copy { max-width:530px; } .eyebrow { margin:0 0 10px; color:#4e876b; font:800 .72rem/1.4 Arial,Helvetica,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+.hero .eyebrow { color:var(--accent); } h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.025em; } h1 { margin:0; font-size:clamp(3rem,7vw,5.3rem); line-height:1; } h2 { margin:0 0 14px; color:var(--deep); font-size:2rem; line-height:1.15; }
+.hero p:not(.eyebrow) { max-width:520px; color:#d4e0dc; font-size:1.08rem; } .jump-link { display:inline-block; margin-top:10px; color:#fff; font-family:Arial,Helvetica,sans-serif; font-weight:700; }
+.hero img { display:block; width:100%; max-height:390px; border:6px solid rgb(255 255 255 / 14%); border-radius:8px; object-fit:cover; }
+.page-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; width:min(1100px,calc(100% - 40px)); margin:40px auto 68px; }
+.panel { min-width:0; padding:28px; border:1px solid var(--line); border-radius:9px; background:var(--white); box-shadow:0 9px 26px #17353d0c; }
+.panel p { color:var(--muted); } .panel ol { padding-left:22px; } .panel li { margin:8px 0; } .panel ul { padding-left:23px; color:var(--muted); }
+.note,.caption { font-size:.88rem; } .video-panel,.lake-temp-panel,.rain-panel { grid-column:1 / -1; }
+.chart-wrap { width:100%; height:390px; margin-top:20px; }
+.chart-wrap canvas { display:block; width:100%; height:100%; }
+.chart-key { display:flex; flex-wrap:wrap; gap:11px 20px; margin:20px 0 0; padding:0; border:0; }
+.chart-key legend { margin-bottom:8px; color:var(--deep); font:700 .9rem Arial,Helvetica,sans-serif; }
+.chart-key label { display:inline-flex; align-items:center; gap:8px; color:#40585c; font:.88rem Arial,Helvetica,sans-serif; cursor:pointer; }
+.chart-key input { accent-color:#17624d; }
+.series-dot { width:18px; height:3px; border-radius:4px; background:var(--series-color); }
+.data-note { margin-top:17px; padding-top:14px; border-top:1px solid var(--line); font-size:.84rem; }
+.video-frame,.tableau-frame { position:relative; width:100%; overflow:hidden; border-radius:7px; background:#e5ece8; }
+.video-frame { aspect-ratio:16/9; } .tableau-frame { height:620px; }
+.video-frame iframe,.tableau-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.caption { margin-bottom:0; } .back-to-top { display:flex; grid-column:1 / -1; justify-content:space-between; gap:18px; font-family:Arial,Helvetica,sans-serif; }
+footer { padding:20px; border-top:1px solid var(--line); color:var(--muted); font: .85rem Arial,Helvetica,sans-serif; text-align:center; }
+@media(max-width:720px) { .site-header { align-items:flex-start; flex-direction:column; justify-content:center; padding:13px 0; } nav { flex-wrap:wrap; gap:8px 17px; } .hero { grid-template-columns:1fr; gap:28px; padding:45px 24px; } .hero img { max-height:340px; } .page-grid { grid-template-columns:1fr; } .video-panel,.lake-temp-panel,.rain-panel,.back-to-top { grid-column:auto; } .tableau-frame { height:480px; } .chart-wrap { height:330px; } }
+@media(max-width:430px) { .panel { padding:22px; } .back-to-top { flex-direction:column; } .tableau-frame { height:400px; } }

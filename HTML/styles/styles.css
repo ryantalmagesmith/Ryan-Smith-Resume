@@ -1,0 +1,47 @@
+  body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      color: gray;
+  }
+
+  a {
+      color: rgb(4, 0, 255);
+      text-decoration: none;
+  }
+
+  a:hover{
+    font-size: 18px;
+    text-decoration: underline;
+  }
+
+  a:visited{
+    color: black;
+  }
+
+  /* this will apply to all li items */
+  li {
+      font-style: italic;
+      font-size: 14px;
+  }
+
+  .resumeHeader {
+      font-weight: bold;
+      font-style: normal;
+  }
+
+  .underline {
+      text-decoration: underline;
+  }
+
+  .justify {
+      text-align: center;
+  }
+
+  .homebg {
+      background-color: purple;
+  }
+
+  .homebg{
+    background-image: url('../Images/Picture\ of\ Ryan.jpeg');
+
+  }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Soccer photos and a simple interactive practice planner.">
+  <title>Soccer | Ryan Smith</title>
+  <style>
+    :root { color-scheme:light; --ink:#213638; --muted:#657475; --deep:#18383b; --green:#d8e9dd; --paper:#f3f5f0; --line:#dce4dc; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:#17624d; } a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #de9a43; outline-offset:3px; }
+    header { display:flex; justify-content:space-between; align-items:center; width:min(1080px,calc(100% - 40px)); min-height:72px; margin:auto; }
+    .brand { color:var(--deep); font-size:.85rem; font-weight:800; letter-spacing:.08em; text-decoration:none; text-transform:uppercase; }
+    nav { display:flex; gap:22px; } nav a { color:#435a5a; font-size:.9rem; font-weight:650; text-decoration:none; }
+    .hero { padding:65px 20px 78px; color:white; background:var(--deep); }
+    .hero-inner { width:min(1080px,100%); margin:auto; }
+    .eyebrow { margin:0 0 10px; color:#bfe0ca; font-size:.72rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.03em; }
+    h1 { margin:0; font-size:clamp(3rem,7vw,5.3rem); line-height:1; }
+    .hero p:last-child { max-width:650px; margin:19px 0 0; color:#d4e0dc; font-size:1.08rem; }
+    main { width:min(1080px,calc(100% - 40px)); margin:38px auto 75px; }
+    .gallery { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    figure { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:9px; background:white; box-shadow:0 12px 30px #18383b11; }
+    figure:first-child { grid-row:span 2; }
+    figure img { display:block; width:100%; height:100%; min-height:225px; max-height:520px; object-fit:cover; }
+    figure:first-child img { min-height:465px; filter:brightness(1.2); }
+    figcaption { padding:11px 14px; color:var(--muted); font-size:.87rem; }
+    .planner { display:grid; grid-template-columns:.85fr 1fr; gap:35px; align-items:start; margin-top:42px; padding:30px; border:1px solid var(--line); border-radius:10px; background:white; }
+    .planner h2 { margin:0 0 12px; color:var(--deep); font-size:2rem; }
+    .planner-copy p { color:var(--muted); }
+    label { display:block; margin:15px 0 7px; font-size:.9rem; font-weight:750; }
+    select { width:100%; min-height:46px; padding:9px 12px; border:1px solid #cbd7d0; border-radius:5px; color:var(--ink); background:white; font:inherit; }
+    button { width:100%; min-height:48px; margin-top:21px; border:0; border-radius:5px; color:white; background:var(--deep); font:inherit; font-weight:700; cursor:pointer; }
+    button:hover { background:#28674e; }
+    .result { min-height:170px; margin-top:20px; padding:18px 20px; border-radius:7px; background:#eef5ef; }
+    .result h3 { margin:0 0 9px; color:var(--deep); font:400 1.45rem Georgia,"Times New Roman",serif; }
+    .result ol { margin:0; padding-left:21px; color:#4f6263; }
+    .result li { margin:5px 0; }
+    footer { padding:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.84rem; text-align:center; }
+    @media(max-width:720px) { header { align-items:flex-start; flex-direction:column; justify-content:center; padding:13px 0; } nav { gap:17px; } .hero { padding:52px 20px 62px; } .gallery { grid-template-columns:1fr; } figure:first-child { grid-row:auto; } figure img,figure:first-child img { min-height:0; max-height:420px; aspect-ratio:16/10; } .planner { grid-template-columns:1fr; gap:10px; padding:24px; } }
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="../index.html">Ryan Smith</a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="resume.html">Résumé</a><a href="scratch.html">Wake surfing</a></nav></header>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">On the field</p><h1>Soccer</h1><p>Some moments from the game. Below, use the planner to make a simple practice outline around one skill.</p></div></section>
+  <main>
+    <section class="gallery" aria-label="Soccer photo gallery">
+      <figure><img src="../Images/soccer-action-3.jpeg" alt="Ryan celebrating with a teammate during a soccer game" loading="lazy"><figcaption>A moment with a teammate</figcaption></figure>
+      <figure><img src="../Images/soccer-action-2.jpeg" alt="Ryan moving with the ball during a soccer game" loading="lazy"><figcaption>In play</figcaption></figure>
+      <figure><img src="../Images/soccer-action-1.jpeg" alt="Ryan on the field during a night game" loading="lazy"><figcaption>Under the lights</figcaption></figure>
+    </section>
+
+    <section class="planner" aria-labelledby="planner-title">
+      <div class="planner-copy"><p class="eyebrow">Small web app</p><h2 id="planner-title">Soccer practice planner</h2><p>Pick a skill and the time you have. The planner will make a short practice outline.</p></div>
+      <div>
+        <form id="practice-form">
+          <label for="focus">Skill to practice</label>
+          <select id="focus"><option value="passing">Passing</option><option value="dribbling">Dribbling</option><option value="shooting">Shooting</option></select>
+          <label for="minutes">Practice time</label>
+          <select id="minutes"><option value="20">20 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option></select>
+          <button type="submit">Make my practice plan</button>
+        </form>
+        <div class="result" id="plan-result" aria-live="polite"><h3>Your practice plan</h3><ol><li>Warm up for 5 minutes.</li><li>Practice passing for 20 minutes.</li><li>Finish with 5 minutes of easy movement.</li></ol></div>
+      </div>
+    </section>
+  </main>
+  <footer>Soccer · A personal sports page</footer>
+  <script>
+    const form = document.querySelector('#practice-form');
+    const focusSelect = document.querySelector('#focus');
+    const minutesSelect = document.querySelector('#minutes');
+    const result = document.querySelector('#plan-result');
+    const practiceNames = { passing:'passing', dribbling:'dribbling', shooting:'shooting' };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const total = Number(minutesSelect.value);
+      const warmup = 5;
+      const coolDown = 5;
+      const skillTime = total - warmup - coolDown;
+      const focus = practiceNames[focusSelect.value];
+      result.innerHTML = `<h3>Your ${focus} practice</h3><ol><li>Warm up for ${warmup} minutes.</li><li>Practice ${focus} for ${skillTime} minutes.</li><li>Finish with ${coolDown} minutes of easy movement.</li></ol>`;
+    });
+  </script>
+</body>
+</html>

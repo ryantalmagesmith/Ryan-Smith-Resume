@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple introduction to wake surfing, with a video and interactive Tableau chart.">
+  <title>Wake Surfing | Ryan Smith</title>
+  <link rel="stylesheet" href="../styles/scratch.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">Ryan Smith</a>
+    <nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="resume.html">Résumé</a><a href="app.html">Soccer</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">A day on the water</p>
+        <h1>Wake surfing</h1>
+        <p>Wake surfing is a board sport where a rider follows the wave made by a boat. The rider holds a tow rope to get started, then can let go and ride near the boat.</p>
+        <a class="jump-link" href="#getting-started">Jump to the basics ↓</a>
+      </div>
+      <img src="../Images/ryan-wakesurf.jpg" alt="Ryan wake surfing on a lake">
+    </section>
+
+    <div class="page-grid">
+      <section class="panel" id="getting-started">
+        <p class="eyebrow">Simple overview</p>
+        <h2>Getting started</h2>
+        <p>Learning the basics takes patience and practice. A qualified instructor and a safe boating setup help make the first ride easier.</p>
+        <ol>
+          <li>Get ready with a trained driver and a spotter.
+            <ul>
+              <li>Wear a properly fitted life jacket.</li>
+              <li>Use a wakesurf board that suits the rider.</li>
+              <li>Follow local boating and safety rules.</li>
+            </ul>
+          </li>
+          <li>Start in the water with the rope and listen to the instructor.</li>
+          <li>Stand up when the boat begins moving, then follow the instructor’s guidance.</li>
+        </ol>
+        <p class="note">This is a basic overview, not a substitute for in-person instruction or safe boating guidance.</p>
+      </section>
+
+      <section class="panel video-panel" aria-labelledby="video-heading">
+        <p class="eyebrow">Watch</p>
+        <h2 id="video-heading">Beginner wake-surfing video</h2>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/BD6oq1EC-mA" title="How to wakesurf: beginner basics with Austin Keen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p class="caption">Video: <a href="https://www.youtube.com/watch?v=BD6oq1EC-mA">How To WakeSurf with Austin Keen</a>.</p>
+      </section>
+
+      <section class="panel lake-temp-panel" aria-labelledby="lake-temp-heading">
+        <p class="eyebrow">Lake temperatures</p>
+        <h2 id="lake-temp-heading">Utah Lake and Lake Havasu through the year</h2>
+        <p>Compare monthly average surface-water temperatures and estimated average air temperatures for one lake in Utah and one in Arizona. Use the checkboxes to show or hide each line.</p>
+        <div class="chart-wrap"><canvas id="lake-temp-chart" role="img" aria-label="Line chart comparing monthly average water and air temperatures in Fahrenheit at Utah Lake and Lake Havasu"></canvas></div>
+        <fieldset class="chart-key">
+          <legend>Show lines</legend>
+          <label><input type="checkbox" data-series="utahWater" checked><span class="series-dot" style="--series-color:#17624d"></span>Utah Lake · water</label>
+          <label><input type="checkbox" data-series="utahAir" checked><span class="series-dot" style="--series-color:#528d77"></span>Utah Lake · air</label>
+          <label><input type="checkbox" data-series="havasuWater" checked><span class="series-dot" style="--series-color:#d26c3d"></span>Lake Havasu · water</label>
+          <label><input type="checkbox" data-series="havasuAir" checked><span class="series-dot" style="--series-color:#a44332"></span>Lake Havasu · air</label>
+        </fieldset>
+        <p class="data-note">Water values are monthly surface-water averages. Utah Lake values use USGS Landsat observations; Lake Havasu values come from the Lake Havasu visitor site. Air values are estimates made by averaging each source’s monthly average high and low. Utah air normals are for the nearby Lehi station. These are long-term averages, not current conditions.</p>
+        <p class="caption">Data: monthly water-temperature averages and estimated air-temperature averages from nearby weather stations. <a href="lake-temperatures.csv" download>Download the temperature data</a>.</p>
+      </section>
+
+      <section class="panel rain-panel" aria-labelledby="rain-heading">
+        <p class="eyebrow">Rainfall comparison</p>
+        <h2 id="rain-heading">Monthly precipitation near Utah Lake and Lake Havasu</h2>
+        <p>Compare the 1991–2020 average monthly precipitation at the nearby Utah Lake Lehi and Lake Havasu City weather stations. Turn either line on or off.</p>
+        <div class="chart-wrap"><canvas id="rain-chart" role="img" aria-label="Line chart comparing average monthly precipitation in inches near Utah Lake in Utah and Lake Havasu in Arizona"></canvas></div>
+        <fieldset class="chart-key">
+          <legend>Show lines</legend>
+          <label><input type="checkbox" data-rain-series="utah" checked><span class="series-dot" style="--series-color:#17624d"></span>Utah Lake Lehi, Utah</label>
+          <label><input type="checkbox" data-rain-series="havasu" checked><span class="series-dot" style="--series-color:#d26c3d"></span>Lake Havasu City, Arizona</label>
+        </fieldset>
+        <p class="data-note">These are precipitation measurements from nearby weather stations, not gauges on the lakes. Total precipitation includes rain and the water equivalent of snow. Averages describe typical conditions, not a forecast.</p>
+        <p class="caption">Data: 1991–2020 monthly climate averages from nearby weather stations. <a href="lake-rainfall.csv" download>Download the rainfall data</a>.</p>
+      </section>
+
+      <div class="panel back-to-top"><a href="#top">Back to top ↑</a><span>More: <a href="../index.html">professional home page</a></span></div>
+    </div>
+  </main>
+  <footer>Wake surfing · A personal interest page</footer>
+  <script>
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const temperatureSeries = {
+      utahWater: { name:'Utah Lake · water', color:'#17624d', values:[32,37,49,57,65,75,82,76,69,55,41,33] },
+      utahAir: { name:'Utah Lake · air', color:'#528d77', dash:[6,5], values:[28.7,34.3,42.4,48.6,58.1,67.9,76.4,73.6,64.2,50.3,38.9,29.7] },
+      havasuWater: { name:'Lake Havasu · water', color:'#d26c3d', values:[50,53,60,63,70,75,83,87,79,66,62,59] },
+      havasuAir: { name:'Lake Havasu · air', color:'#a44332', dash:[6,5], values:[53,58.5,64.5,72,82.5,91,97,96,88,75,62.5,53] }
+    };
+    const lakeCanvas = document.querySelector('#lake-temp-chart');
+    const lakeContext = lakeCanvas.getContext('2d');
+    const seriesChecks = [...document.querySelectorAll('[data-series]')];
+
+    function drawLakeTemps() {
+      const box = lakeCanvas.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      lakeCanvas.width = Math.max(1, Math.floor(box.width * scale));
+      lakeCanvas.height = Math.max(1, Math.floor(box.height * scale));
+      lakeContext.setTransform(scale, 0, 0, scale, 0, 0);
+      const width = box.width;
+      const height = box.height;
+      const plot = { left:48, right:14, top:12, bottom:34 };
+      const plotWidth = width - plot.left - plot.right;
+      const plotHeight = height - plot.top - plot.bottom;
+      const yFor = value => plot.top + (100 - value) / 80 * plotHeight;
+      lakeContext.clearRect(0, 0, width, height);
+      lakeContext.font = '12px Arial, sans-serif';
+      lakeContext.textBaseline = 'middle';
+      lakeContext.strokeStyle = '#dfe8e2';
+      lakeContext.fillStyle = '#657475';
+      lakeContext.lineWidth = 1;
+      for (let value = 20; value <= 100; value += 10) {
+        const y = yFor(value);
+        lakeContext.beginPath(); lakeContext.moveTo(plot.left, y); lakeContext.lineTo(width - plot.right, y); lakeContext.stroke();
+        lakeContext.textAlign = 'right'; lakeContext.fillText(`${value}°`, plot.left - 8, y);
+      }
+      months.forEach((month, i) => {
+        const x = plot.left + (i / (months.length - 1)) * plotWidth;
+        lakeContext.textAlign = 'center'; lakeContext.fillText(month, x, height - 15);
+      });
+      const shown = new Set(seriesChecks.filter(check => check.checked).map(check => check.dataset.series));
+      Object.entries(temperatureSeries).forEach(([key, series]) => {
+        if (!shown.has(key)) return;
+        lakeContext.beginPath(); lakeContext.strokeStyle = series.color; lakeContext.lineWidth = 2.5; lakeContext.setLineDash(series.dash || []);
+        series.values.forEach((value, i) => {
+          const x = plot.left + (i / (months.length - 1)) * plotWidth;
+          const y = yFor(value);
+          if (i === 0) lakeContext.moveTo(x, y); else lakeContext.lineTo(x, y);
+        });
+        lakeContext.stroke(); lakeContext.setLineDash([]);
+        series.values.forEach((value, i) => {
+          const x = plot.left + (i / (months.length - 1)) * plotWidth;
+          lakeContext.beginPath(); lakeContext.fillStyle = series.color; lakeContext.arc(x, yFor(value), 3, 0, Math.PI * 2); lakeContext.fill();
+        });
+      });
+    }
+    seriesChecks.forEach(check => check.addEventListener('change', drawLakeTemps));
+    window.addEventListener('resize', drawLakeTemps);
+    drawLakeTemps();
+
+    const rainMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const rainSeries = {
+      utah: { color:'#17624d', values:[1.21,1.12,1.11,1.60,1.57,0.64,0.67,0.95,1.07,1.17,0.94,1.07] },
+      havasu: { color:'#d26c3d', values:[0.75,0.61,0.48,0.16,0.03,0.01,0.26,0.38,0.36,0.28,0.30,0.54] }
+    };
+    const rainCanvas = document.querySelector('#rain-chart');
+    const rainContext = rainCanvas.getContext('2d');
+    const rainChecks = [...document.querySelectorAll('[data-rain-series]')];
+
+    function drawRainfall() {
+      const box = rainCanvas.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      rainCanvas.width = Math.max(1, Math.floor(box.width * scale));
+      rainCanvas.height = Math.max(1, Math.floor(box.height * scale));
+      rainContext.setTransform(scale, 0, 0, scale, 0, 0);
+      const width = box.width;
+      const height = box.height;
+      const plot = { left:48, right:14, top:12, bottom:34 };
+      const plotWidth = width - plot.left - plot.right;
+      const plotHeight = height - plot.top - plot.bottom;
+      const yFor = value => plot.top + (2 - value) / 2 * plotHeight;
+      rainContext.clearRect(0, 0, width, height);
+      rainContext.font = '12px Arial, sans-serif';
+      rainContext.textBaseline = 'middle';
+      rainContext.strokeStyle = '#dfe8e2';
+      rainContext.fillStyle = '#657475';
+      rainContext.lineWidth = 1;
+      for (let value = 0; value <= 2.001; value += 0.25) {
+        const y = yFor(value);
+        rainContext.beginPath(); rainContext.moveTo(plot.left, y); rainContext.lineTo(width - plot.right, y); rainContext.stroke();
+        rainContext.textAlign = 'right'; rainContext.fillText(value.toFixed(value % 1 ? 2 : 0), plot.left - 8, y);
+      }
+      rainMonths.forEach((month, i) => {
+        const x = plot.left + (i / (rainMonths.length - 1)) * plotWidth;
+        rainContext.textAlign = 'center'; rainContext.fillText(month, x, height - 15);
+      });
+      const shown = new Set(rainChecks.filter(check => check.checked).map(check => check.dataset.rainSeries));
+      Object.entries(rainSeries).forEach(([key, series]) => {
+        if (!shown.has(key)) return;
+        rainContext.beginPath(); rainContext.strokeStyle = series.color; rainContext.lineWidth = 2.5;
+        series.values.forEach((value, i) => {
+          const x = plot.left + (i / (rainMonths.length - 1)) * plotWidth;
+          const y = yFor(value);
+          if (i === 0) rainContext.moveTo(x, y); else rainContext.lineTo(x, y);
+        });
+        rainContext.stroke();
+        series.values.forEach((value, i) => {
+          const x = plot.left + (i / (rainMonths.length - 1)) * plotWidth;
+          rainContext.beginPath(); rainContext.fillStyle = series.color; rainContext.arc(x, yFor(value), 3, 0, Math.PI * 2); rainContext.fill();
+        });
+      });
+    }
+    rainChecks.forEach(check => check.addEventListener('change', drawRainfall));
+    window.addEventListener('resize', drawRainfall);
+    drawRainfall();
+  </script>
+</body>
+</html>
